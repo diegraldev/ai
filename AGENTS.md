@@ -29,6 +29,6 @@ Before recommending any edit, run this 4-step audit:
 
 ## Hygiene Rules for Editing This Repo
 
-- **Public repo safety:** Never commit secrets, passwords, API keys, tokens, or private credentials. Machine-local rules (`~/.config/opencode/AGENTS.md`) and personal archives stay outside this repo.
+- **Public repo safety:** Never commit secrets, passwords, API keys, tokens, or private credentials. Personal archives stay outside this repo.
 - **Language:** Everything in this repository is written in crisp, direct English.
 - **No sprawl:** When adding a rule or skill section, check if an older, weaker line can be deleted or tightened.

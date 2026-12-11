@@ -88,6 +88,10 @@ echo "==> Linking global AGY rules (~/.gemini/config/GEMINI.md)..."
 mkdir -p "$HOME/.gemini/config"
 ln -sfn "$REPO_DIR/rules/global-GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
 
+echo "==> Linking global OpenCode rules (~/.config/opencode/AGENTS.md)..."
+mkdir -p "$HOME/.config/opencode"
+ln -sfn "$REPO_DIR/rules/global-AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+
 echo ""
 echo "Done!"
 echo "  AGY skills:      $(ls "$AGY_SKILLS_DIR" | tr '\n' ' ')"

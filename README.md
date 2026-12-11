@@ -16,7 +16,8 @@ ai/
 ├── GEMINI.md -> AGENTS.md     # Symlink so AGY & OpenCode share the same repo-local protocol
 ├── install.sh                 # Idempotent symlink installer (AGY vs OpenCode separation)
 ├── rules/
-│   └── global-GEMINI.md       # Machine-global orchestration rules (~/.gemini/config/GEMINI.md)
+│   ├── global-GEMINI.md       # Machine-global orchestrator rules (~/.gemini/config/GEMINI.md)
+│   └── global-AGENTS.md       # Machine-global executor rules (~/.config/opencode/AGENTS.md)
 ├── docs/
 │   └── playbook.md            # Core engineering research & workflow principles
 └── skills/                    # Single source of truth for all active skills
@@ -47,7 +48,7 @@ ai/
 
 - **AGY** sees **5 skills** (`~/.gemini/config/skills/`).
 - **OpenCode** sees **7 skills** (`~/.config/opencode/skills/`).
-- Local-only / machine-specific files (e.g. `~/.config/opencode/AGENTS.md`, archived personal skills) stay outside this public repo.
+- Archived personal skills stay local in `~/.config/opencode/skills-archive/` outside this public repo.
 
 ## Install / Sync
 
