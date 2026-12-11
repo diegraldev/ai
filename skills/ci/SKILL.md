@@ -34,10 +34,10 @@ Push enforcement as far down into deterministic tooling as possible:
    - Ensure an instant rollback path (deployment alias, previous immutable image tag).
    - Separate destructive DB migrations from code deploys (expand-and-contract).
    - Add a post-deploy smoke check (e.g., `curl` health endpoint).
-6. **Audit repo markdown context (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`):** If present, classify every rule into 3 buckets:
-   - Already in code or discoverable → **delete**.
-   - Mechanically enforceable → **convert into a type, lint rule, test, or CI check, then delete the prose**.
-   - Non-discoverable command or hard invariant → **keep in 1 concise line**.
+6. **Audit repo `.md` context & agent guides:** Inspect agent instruction files and markdown guides in the repo:
+   - In agent instructions, classify every rule into 3 buckets: already in code/discoverable → **delete**; mechanically enforceable → **move to type/lint/test/CI and delete prose**; non-discoverable command or invariant → **keep in 1 line**. Remove obsolete team/PR ceremony in solo repos.
+   - Flag stale, duplicate, or bloated docs/guides (do not delete product/architecture docs without user approval).
+   - Explicitly report what was pruned, migrated, or flagged in `.md` files.
 7. **Harness rule for every future failure:** Whenever a release or agent change breaks something, add a deterministic check (regression test, lint rule, or CI assertion) so that failure class cannot recur.
 
 ## Verification
