@@ -31,4 +31,4 @@ Before recommending any edit, run this 4-step audit:
 
 - **Public repo safety:** Never commit secrets, passwords, API keys, tokens, or private credentials. Personal archives stay outside this repo.
 - **Language:** Everything in this repository is written in crisp, direct English.
-- **No sprawl:** When adding a rule or skill section, check if an older, weaker line can be deleted or tightened.
+- **No sprawl & coherence check:** When editing any doc, rule, or skill, scan the whole file for outdated or contradicting lines and remove them—never just append.

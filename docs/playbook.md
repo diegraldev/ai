@@ -70,7 +70,6 @@ High-reliability agent teams invert the generation/verification ratio: spend **~
 
 - **Harness Engineering (Hashimoto):** Every time an agent or a release fails, do not stop at fixing the bug or appending a markdown note. Add a **deterministic guardrail** (a regression test, lint rule, type constraint, or pre-push check) so that class of failure becomes mechanically impossible next time. Guardrails compound.
 - **Red-Green TDD (Willison & Beck):** AI models are over-confident and write plausible bugs. For non-trivial logic and bug fixes, force the executor to write a failing test first, make it pass, then refactor.
-- **Human Comprehension Gate (Willison):** Reject giant monolithic AI commits. Work in small, atomic diffs. Gold standard: *"Could I explain this diff to someone else?"* If not, do not ship it.
 - **Limiting Step Focus (Andy Grove / `poteto.fyi`):** Always identify and optimize the bottleneck in your personal pipeline. Fixing a slow/flaky CI/CD and release loop multiplies output across every project.
 
 ---
@@ -79,7 +78,7 @@ High-reliability agent teams invert the generation/verification ratio: spend **~
 
 Enterprise PR workflows exist to solve **team coordination**, not solo quality. Working solo without PRs is faster **only if** you replace the PR gate with a fast local + remote harness:
 
-1. **Trunk-Based Workflow:** Work on `main` (or <24h short-lived branches) with small atomic commits and feature flags for incomplete work.
+1. **Trunk-Based Workflow:** Work on `main` (or <24h short-lived branches) with feature flags for incomplete work.
 2. **Local Pre-Push Gate (<30 seconds):** Catch 95% of errors before code ever leaves your machine:
    - Fast linter/formatter (Biome, Ruff, etc.)
    - Typecheck (`tsc --noEmit`, `mypy`, `cargo check`)
@@ -97,12 +96,11 @@ Enterprise PR workflows exist to solve **team coordination**, not solo quality. 
 
 ---
 
-## 6. Skill Design & MCP Minimalism (`mattpocock/skills`, `@theo`, Anthropic)
+## 6. Skill Design & MCP Minimalism (`mattpocock/skills`, `@theo`)
 
 - **Progressive Disclosure:** Frontmatter (`name` + `description`) is a *context pointer*. Front-load the leading verb/noun, list one trigger per distinct branch, and avoid synonyms or contradictions.
 - **Model-Agnostic Skills (`@theo`):** Never hardcode model names inside skills. Keep model routing in `global-GEMINI.md`.
 - **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `deploy`, `report`).
-- **Context Hygiene (Anthropic):** Clear sessions between unrelated tasks (`/clear`); compact early before context rot degrades reasoning.
 - **CLI-First, Minimal MCPs:** Every active MCP injects tool schemas on every turn. Prefer fast CLIs (`gh`, `vercel`, `ardia`, `just`) over MCP servers unless persistent state or complex auth genuinely justifies an MCP.
 
 ---
