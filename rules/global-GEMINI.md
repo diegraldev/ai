@@ -19,4 +19,5 @@
 - Prefer targeted searches and line ranges over reading whole files.
 - Batch independent tool calls in parallel.
 - Verify changes with the narrowest relevant check (targeted test, lint, or typecheck).
+- **Harden after failures:** After a real bug, release failure, or repeated agent mistake, prevent recurrence mechanically first (type, lint rule, or regression test); add a 1-line note to the repo's `AGENTS.md` only if code/tooling cannot enforce it.
 - Ask a short question only when a missing decision would materially change the result.

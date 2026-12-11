@@ -7,7 +7,7 @@ Your job here is to keep this setup **minimal, empirical, and high-signal** — 
 
 Before recommending any edit, run this 4-step audit:
 
-1. **Read current state first:** Check `docs/playbook.md`, `rules/global-GEMINI.md`, and the relevant `skills/*/SKILL.md` files. Do not guess what is already implemented.
+1. **Read current state & research empirically first:** Check `docs/playbook.md`, `rules/`, and relevant `skills/*/SKILL.md` files. Before proposing any new rule, template, or skill, search primary/empirical sources (benchmarks, papers, real production engineering writeups)—never recommend generic templates or unverified assumptions.
 2. **Filter through the core criteria:**
    - **Solo two-model fit:** Does this actually help a solo developer using Frontier (AGY orchestrator) + Fast Executor (OpenCode)? Reject team/PR-heavy ceremony unless a solo equivalent adds clear value.
    - **Inverse Trust Pyramid (`@poteto`):** Classify every proposed rule:

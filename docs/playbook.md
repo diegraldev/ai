@@ -55,6 +55,12 @@ From Lauren Tan (`@poteto`, `poteto.fyi`, *"All Code Is Slop (Except Mine)"*):
 2. **Mechanically enforceable by a compiler, linter, or test?** → Convert it into a check and delete the prose.
 3. **Irreducible judgment call?** → Keep in 1 concise line.
 
+### Empirical Evidence on `AGENTS.md` (ETH Zurich, Feb 2026)
+Benchmarking 438 real tasks (SWE-bench Lite + AGENTbench) across Claude Code, Codex, and Qwen showed:
+- **Auto-generated `AGENTS.md` files hurt success rates (~-3%) and raise token cost by +20%** due to over-exploration and noise.
+- **Minimal, human-curated files help modestly (~+4%)** only when restricted to **non-discoverable** facts (exact commands, tooling gotchas, hard invariants).
+- **Rule:** Never auto-generate `AGENTS.md` for new repos. Start empty (or with 5–10 lines of exact commands) and grow only by real friction—preferring a test/lint/type over prose.
+
 ### The 70% Verification Ratio
 High-reliability agent teams invert the generation/verification ratio: spend **~70% of agent effort on verification** (types, unit/property tests, runtime probes, diff reviews) and ~30% on generation.
 

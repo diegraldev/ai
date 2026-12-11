@@ -34,7 +34,11 @@ Push enforcement as far down into deterministic tooling as possible:
    - Ensure an instant rollback path (deployment alias, previous immutable image tag).
    - Separate destructive DB migrations from code deploys (expand-and-contract).
    - Add a post-deploy smoke check (e.g., `curl` health endpoint).
-6. **Harness rule for every future failure:** Whenever a release or agent change breaks something, add a deterministic check (regression test, lint rule, or CI assertion) so that failure class cannot recur.
+6. **Audit repo markdown context (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`):** If present, classify every rule into 3 buckets:
+   - Already in code or discoverable → **delete**.
+   - Mechanically enforceable → **convert into a type, lint rule, test, or CI check, then delete the prose**.
+   - Non-discoverable command or hard invariant → **keep in 1 concise line**.
+7. **Harness rule for every future failure:** Whenever a release or agent change breaks something, add a deterministic check (regression test, lint rule, or CI assertion) so that failure class cannot recur.
 
 ## Verification
 
