@@ -11,7 +11,7 @@ This workflow splits cognitive work across two distinct roles:
 | Layer | Harness | Role | Strength |
 | :--- | :--- | :--- | :--- |
 | **Orchestrator / Architect** | AGY (Frontier model) | Explore, audit, design, decompose, review diffs, make decisions | High reasoning, low hallucination, architectural judgment |
-| **Executor / Builder** | OpenCode (`deepseek-v4.1-flash`) | Multi-file edits, TDD loops, debugging loops, CLI/browser automation | Fast, cheap, high throughput under clear constraints |
+| **Executor / Builder** | OpenCode (`muse-ember-1.1-free`) | Multi-file edits, TDD loops, debugging loops, CLI/browser automation | Fast, cheap, high throughput under clear constraints |
 
 **Rule of separation:** Keep each harness's skill list strictly scoped to its role. Do not load executor-only tools (`ardia`, `screenfast`, `tdd`) into the orchestrator, and do not load orchestrator-only skills (`review`) into the executor.
 
@@ -100,7 +100,7 @@ Enterprise PR workflows exist to solve **team coordination**, not solo quality. 
 
 - **Progressive Disclosure:** Frontmatter (`name` + `description`) is a *context pointer*. Front-load the leading verb/noun, list one trigger per distinct branch, and avoid synonyms or contradictions.
 - **Model-Agnostic Skills (`@theo`):** Never hardcode model names inside skills. Keep model routing in `global-GEMINI.md`.
-- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `deploy`, `report`).
+- **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `landing`, `deploy`, `report`).
 - **CLI-First, Minimal MCPs:** Every active MCP injects tool schemas on every turn. Prefer fast CLIs (`gh`, `vercel`, `ardia`, `just`) over MCP servers unless persistent state or complex auth genuinely justifies an MCP.
 
 ---
