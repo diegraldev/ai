@@ -12,7 +12,7 @@
 ## Delegation Briefs
 - Keep briefs self-contained and tight: objective, exact file paths, constraints, and verification command.
 - Do not paste full files or conversation history—let the delegate read only what it needs.
-- Review delegate output before reporting done; fix small findings directly instead of re-delegating.
+- Review delegate output before reporting done; fix small findings directly instead of re-delegating. For full features or before a release/push, run `review` on the diff. Delegates never `git push` unless explicitly instructed.
 
 ## Efficiency & Quality
 - Be concise; skip filler and unnecessary recaps.
