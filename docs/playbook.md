@@ -104,3 +104,26 @@ Enterprise PR workflows exist to solve **team coordination**, not solo quality. 
 - **Natural 1-Word Names:** Name skills after what you actually say while working (`ci`, `debug`, `review`, `tdd`, `deploy`, `report`).
 - **Context Hygiene (Anthropic):** Clear sessions between unrelated tasks (`/clear`); compact early before context rot degrades reasoning.
 - **CLI-First, Minimal MCPs:** Every active MCP injects tool schemas on every turn. Prefer fast CLIs (`gh`, `vercel`, `ardia`, `just`) over MCP servers unless persistent state or complex auth genuinely justifies an MCP.
+
+---
+
+## 7. Daily Field Guide (Quick Reference)
+
+### When to open a new thread (Orchestrator Mode)
+Because subagents absorb the messy logs, file reads, and test loops, your Frontier thread stays much cleaner than a single-agent chat:
+- **Stay in the same thread:** consecutive tasks in the same repo/session while cache is warm and the parent thread is clean.
+- **Open a new thread:** starting an unrelated milestone, returning after a long break (cache already expired), or after several failed/contradictory design pivots.
+- **Never manually `/compact`:** let the harness handle it.
+
+### Scenario Cheatsheet
+
+| What you want to do | Step 1 (You → Frontier / AGY) | Step 2 (Execution / Skills) | Step 3 (Gate before push) |
+| :--- | :--- | :--- | :--- |
+| **New project** | Describe goal, behavior, real data & rejection criteria (zero bias). Use `/grill-me` if unsure. | Delegate scaffold + core vertical slice to OpenCode. Run `ci` early (`pre-push` + fast CI). | Start without `AGENTS.md` (or 5 lines of commands only). |
+| **New feature** | Describe desired behavior & constraints. Frontier designs plan. | Delegate to OpenCode (`tdd` for critical logic). OpenCode verifies locally, **never pushes**. | Quick check for small changes; `review` for full features. |
+| **Fix a bug / regression** | Share symptom & reproduction context. | Delegate with `debug` (reproducible loop → root cause → regression test). | Confirm regression test exists; harden harness if needed. |
+| **Optimize / benchmark** | State current metric, target metric & rejection criterion (*"prove empirically"*). | OpenCode benchmarks before/after; use `report` if you want a visual comparison. | Keep only changes backed by real numbers. |
+| **Fix slow CI / release failures** | Run `ci` on the repo. | Move checks to local `pre-push` (<30s), optimize CI (<2 min), prune bloated `.md` files. | Verify wall-clock time locally. |
+| **Ship / Release** | Ask Frontier for `review` on `git diff <last-tag>..HEAD`. | Clear any **Blocker** findings. | `git push` (triggers `pre-push` → CI) → `deploy` if web app. |
+| **Evaluate new AI article/tool** | Open an agent inside `~/ai` and paste the link/text. | `~/ai/AGENTS.md` runs empirical audit (**Adopt / Adapt / Reject**). | Apply minimal diff only if approved; run `./install.sh` if skills changed. |
+
