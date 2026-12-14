@@ -26,6 +26,7 @@ Never guess fixes or edit code blindly. Build a tight pass/fail signal first, pr
 2. **Isolate the root cause:**
    - Form a falsifiable hypothesis, add targeted instrumentation or run a controlled experiment, and verify against actual output.
    - Discard any hypothesis contradicted by data immediately.
+   - **Attack the premise:** If 2+ fixes sharing one assumption fail the same check, stop patching—write down the assumed premise and test it directly before trying another fix.
    - Distinguish symptoms from root causes (do not silence errors with retries, broad `try/catch`, or type casts).
 3. **Fix cleanly at the root:**
    - Apply the smallest change that eliminates the root cause without breaking existing contracts.
@@ -35,3 +36,11 @@ Never guess fixes or edit code blindly. Build a tight pass/fail signal first, pr
    - Root cause (1–2 sentences)
    - Reproducer used
    - Fix applied + before/after empirical proof.
+
+## Benchmarking & Perf Claims
+
+When measuring a speedup or regression, vet the number before reporting:
+- **Alternating repeats:** Run A/B interleaved (≥5 runs each) and report median + range; a gap within noise is no measurable difference.
+- **Real work & zero errors:** Confirm errors/timeouts are 0 and the timed work actually ran (watch for lazy eval, dead code, or cached no-ops).
+- **Production parity:** Match release builds, flags, and warmup on both sides.
+- **Name the limiter & E2E share:** Identify the bottleneck (CPU, I/O, syscalls) and tie any micro-benchmark to end-to-end impact.

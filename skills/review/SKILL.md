@@ -18,7 +18,7 @@ Read the full diff and inspect surrounding files where context matters. Do not r
 
 ## Audit Axes
 
-1. **Correctness & Edge Cases:** Real bugs, null/empty/boundary states, race conditions, broken error handling, silent failures, or regressions to existing contracts.
+1. **Correctness, Edge Cases & Blast Radius:** Real bugs, null/empty/boundary states, race conditions, broken error handling, silent failures, or regressions beyond the diff (library internals, lifecycle/teardown, implicit callers grep misses). For risky small diffs, state and verify the single assumption safety depends on.
 2. **Types, Architecture & Simplicity:** Weakened types (`any`, unsafe casts), leaked abstractions, unnecessary complexity, dead code, or duplicated logic.
 3. **Verification & Tests:**
    - Did the relevant checks (typecheck, lint, tests) actually run and pass?
@@ -30,7 +30,7 @@ Read the full diff and inspect surrounding files where context matters. Do not r
 
 Group findings strictly by severity—skip praise and filler:
 
-- **Blocker (fix before push/release):** Exact `file:line`, what breaks, and how to fix.
+- **Blocker (fix before push/release):** Exact `file:line`, what breaks, how to fix, and the proof (a short repro command/output when cheap, or the traced code path—mark unproven assumptions explicitly).
 - **Should Fix:** High-leverage maintainability, perf, or test gap.
 - **Nit (optional):** Max 3 brief items; omit if none matter.
 
