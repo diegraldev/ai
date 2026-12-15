@@ -4,14 +4,15 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGY_SKILLS_DIR="$HOME/.gemini/config/skills"
 OPENCODE_SKILLS_DIR="$HOME/.config/opencode/skills"
+DSH_SKILLS_DIR="$HOME/.dsh/skills"
 OPENCODE_ARCHIVE_DIR="$HOME/.config/opencode/skills-archive"
 LEGACY_AGENTS_SKILLS_DIR="$HOME/.agents/skills"
 
 AGY_SKILLS=(ci debug review landing deploy report)
-OPENCODE_SKILLS=(ci debug tdd landing deploy report ardia screenfast)
+EXECUTOR_SKILLS=(ci debug tdd landing deploy report ardia screenfast)
 ARCHIVE_LOCAL_SKILLS=(cua-driver arp-test mooc-ingles)
 
-mkdir -p "$AGY_SKILLS_DIR" "$OPENCODE_SKILLS_DIR" "$OPENCODE_ARCHIVE_DIR"
+mkdir -p "$AGY_SKILLS_DIR" "$OPENCODE_SKILLS_DIR" "$DSH_SKILLS_DIR" "$OPENCODE_ARCHIVE_DIR"
 
 echo "==> Archiving retired/local-only OpenCode skills (if present)..."
 for skill in "${ARCHIVE_LOCAL_SKILLS[@]}"; do
@@ -79,7 +80,10 @@ echo "==> Syncing AGY (Orchestrator) skills..."
 sync_skills "$AGY_SKILLS_DIR" "${AGY_SKILLS[@]}"
 
 echo "==> Syncing OpenCode (Executor) skills..."
-sync_skills "$OPENCODE_SKILLS_DIR" "${OPENCODE_SKILLS[@]}"
+sync_skills "$OPENCODE_SKILLS_DIR" "${EXECUTOR_SKILLS[@]}"
+
+echo "==> Syncing DeepSeek Harness / dsh (Executor) skills..."
+sync_skills "$DSH_SKILLS_DIR" "${EXECUTOR_SKILLS[@]}"
 
 echo "==> Linking repo-local GEMINI.md -> AGENTS.md..."
 ln -sfn "AGENTS.md" "$REPO_DIR/GEMINI.md"
@@ -92,8 +96,13 @@ echo "==> Linking global OpenCode rules (~/.config/opencode/AGENTS.md)..."
 mkdir -p "$HOME/.config/opencode"
 ln -sfn "$REPO_DIR/rules/global-AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
+echo "==> Linking global DeepSeek Harness rules (~/.dsh/AGENTS.md)..."
+mkdir -p "$HOME/.dsh"
+ln -sfn "$REPO_DIR/rules/global-AGENTS.md" "$HOME/.dsh/AGENTS.md"
+
 echo ""
 echo "Done!"
 echo "  AGY skills:      $(ls "$AGY_SKILLS_DIR" | tr '\n' ' ')"
 echo "  OpenCode skills: $(ls "$OPENCODE_SKILLS_DIR" | tr '\n' ' ')"
+echo "  DSH skills:      $(ls "$DSH_SKILLS_DIR" | tr '\n' ' ')"
 echo "  Archived local:  $(ls "$OPENCODE_ARCHIVE_DIR" 2>/dev/null | tr '\n' ' ')"

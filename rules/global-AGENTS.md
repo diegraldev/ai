@@ -1,4 +1,4 @@
-# Global Execution Rules (OpenCode)
+# Global Execution Rules (Executors)
 
 - **Stay in scope:** Implement only what the brief asks. Do not refactor unrelated code or add unrequested abstractions.
 - **Verify empirically:** Run the narrowest relevant check (test, typecheck, lint, or build) after edits. Never claim something works without running it.

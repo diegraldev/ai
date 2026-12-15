@@ -11,7 +11,8 @@ This workflow splits cognitive work across two distinct roles:
 | Layer | Harness | Role | Strength |
 | :--- | :--- | :--- | :--- |
 | **Orchestrator / Architect** | AGY (Frontier model) | Explore, audit, design, decompose, review diffs, make decisions | High reasoning, low hallucination, architectural judgment |
-| **Executor / Builder** | OpenCode (`muse-ember-1.1-free`) | Multi-file edits, TDD loops, debugging loops, CLI/browser automation | Fast, cheap, high throughput under clear constraints |
+| **Executor / Builder (Primary)** | OpenCode (`muse-ember-1.1-free`, `variant: "max"`) | Default for well-scoped tasks once the plan is clear: bounded multi-file edits, feature wiring, research, boilerplate, tests/QA, docs | Fast, free, high throughput under clear constraints |
+| **Executor / Builder (Escalation)** | DeepSeek Harness (`dsh` ACP, DeepSeek V4.1 Flash 1214 via OpenCode Go) | Hard/ambiguous debugging, deep refactors, tricky FFI/concurrency/perf bugs, or when Muse gets stuck | Native append-only cache, parallel tool calling, highest benchmark score for DeepSeek |
 
 **Rule of separation:** Keep each harness's skill list strictly scoped to its role. Do not load executor-only tools (`ardia`, `screenfast`, `tdd`) into the orchestrator, and do not load orchestrator-only skills (`review`) into the executor.
 
